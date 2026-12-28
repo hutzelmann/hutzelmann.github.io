@@ -8,6 +8,7 @@ One page with a banner for each of my projects: <https://hutzelmann.github.io/>
 
 - **Add a picture:** save it as `img/<repository>.webp`, `.svg` or `.png`, 960 x 540 pixels, and describe it under `ALT` in `build.py`.
 - **Change the line below a banner:** edit `LINE` in `build.py`. Without an entry it is the description on GitHub.
+- **Change where a banner leads:** edit `LINK` in `build.py`. Without an entry it is the live page or the repository.
 - **Change the order:** edit `FIRST` and `LAST` in `build.py`.
 - **Leave a project out:** add it to `LEFT_OUT` in `build.py`, and remove it from `FIRST` or `LAST`.
 
@@ -23,4 +24,4 @@ python3 -m http.server -d _site
 
 ## Licence
 
-MIT, see [`LICENSE`](LICENSE), except `img/Tiny4Linux.webp`: this screenshot of [Tiny4Linux](https://github.com/OpenFoxes/Tiny4Linux) by OpenFoxes is under the EUPL 1.2, see [`img/Tiny4Linux.LICENSE.md`](img/Tiny4Linux.LICENSE.md).
+MIT, see [`LICENSE`](LICENSE), except `img/Tiny4Linux.webp`: this picture with a screenshot of [Tiny4Linux](https://github.com/OpenFoxes/Tiny4Linux) by OpenFoxes is under the EUPL 1.2, see [`img/Tiny4Linux.LICENSE.md`](img/Tiny4Linux.LICENSE.md).

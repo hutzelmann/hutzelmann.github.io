@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
-  <!-- The call chain of examples/chain.c in macke: the failing assert in c4, chained up to main. -->
+  <!-- Coverage of zopfli 1.0.1 by call depth, KLEE against MACKE. From my master's thesis, 2016. -->
   <rect width="960" height="540" fill="#fff"/>
-  <g fill="none" stroke="#1d2021" stroke-width="3">
-    <path d="M220 130h60v35M380 200h60v35M540 270h60v35M700 340h60v35"/>
-    <rect x="80" y="95" width="140" height="70" rx="6"/><rect x="240" y="165" width="140" height="70" rx="6"/><rect x="400" y="235" width="140" height="70" rx="6"/><rect x="560" y="305" width="140" height="70" rx="6"/>
-  </g>
-  <rect x="720" y="375" width="140" height="70" rx="6" fill="#c0392b"/>
-  <path d="M720 410H630v-35M560 340H470v-35M400 270H310v-35M240 200H150v-35" fill="none" stroke="#c0392b" stroke-width="5"/>
-  <g fill="#1d2021" font-family="ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="30" text-anchor="middle"><text x="150" y="140">main</text><text x="310" y="210">c1</text><text x="470" y="280">c2</text><text x="630" y="350">c3</text><text x="790" y="420" fill="#fff">c4</text></g>
+  <path d="M494 470L531 470L531 438L522 438L522 407L527 407L527 375L539 375L539 343L514 343L514 312L552 312L552 280L717 280L717 249L764 249L764 217L910 217L910 185L586 185L586 154L561 154L561 122L513 122L513 90L494 90L494 470ZM466 470L429 470L429 438L438 438L438 407L433 407L433 375L421 375L421 343L446 343L446 312L408 312L408 280L243 280L243 249L196 249L196 217L50 217L50 185L374 185L374 154L399 154L399 122L447 122L447 90L466 90L466 470Z" fill="#eef0f1" stroke="#8b9296" stroke-width="2"/>
+  <path d="M494 470L513 470L513 407L514 407L514 375L524 375L524 343L505 343L505 312L513 312L513 280L591 280L591 249L637 249L637 217L764 217L764 185L556 185L556 154L537 154L537 122L505 122L505 90L494 90L494 470ZM466 470L451 470L451 407L453 407L453 375L436 375L436 343L455 343L455 312L447 312L447 280L378 280L378 249L336 249L336 217L207 217L207 185L410 185L410 154L429 154L429 122L456 122L456 90L466 90L466 470Z" fill="#f5b5ae" stroke="#a63a2f" stroke-width="2"/>
+  <path d="M494 470L513 470L513 438L508 438L508 375L509 375L509 343L504 343L504 312L503 312L503 280L536 280L536 249L563 249L563 217L640 217L640 185L534 185L534 154L519 154L519 122L505 122L505 90L494 90L494 470ZM466 470L451 470L451 438L457 438L457 407L458 407L458 375L456 375L456 343L463 343L463 312L462 312L462 280L458 280L458 249L463 249L463 217L462 217L462 185L466 185L466 90L466 470Z" fill="#5fbf77" stroke="#1f7a3a" stroke-width="2"/>
+  <path d="M40 470H920M466 470V70M494 470V70" fill="none" stroke="#1d2021" stroke-width="3"/>
+  <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif" fill="#1d2021" font-weight="600"><text x="50" y="112" font-size="58">KLEE</text><text x="910" y="112" font-size="58" text-anchor="end">MACKE</text>
+  <text x="480" y="515" font-size="30" text-anchor="middle">main()</text></g>
 </svg>

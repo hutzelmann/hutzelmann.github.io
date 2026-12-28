@@ -1,11 +1,17 @@
 # Tiny4Linux.webp
 
-This picture is part of Tiny4Linux by OpenFoxes, https://github.com/OpenFoxes/Tiny4Linux,
+This picture shows Tiny4Linux by OpenFoxes, https://github.com/OpenFoxes/Tiny4Linux,
 and is licensed under the EUPL, version 1.2 (full text below).
 
-- Original: `src/assets/screenshot.png`, commit 9490f5c317bce1521b33aed965d683ce60744d75.
-  The source of the picture and of the program is in the repository above.
-- Modified on 2026-12-28: cropped to the upper part, resized to 960 x 540, converted to WebP.
+- Contains a screenshot of the program with a Tiny 4K connected.
+- Source code: https://github.com/hutzelmann/Tiny4Linux, commit
+  57991071bef5763fe9f350e73b84770280eb3dae (branch `feature/#72-tiny-4k-support`),
+  proposed as https://github.com/OpenFoxes/Tiny4Linux/pull/169.
+- Made on 2026-12-28 with a simulated OBSBOT Tiny 4K in place of a real one: only the code that
+  talks to the USB device was replaced, the window is what the program displays.
+- Screenshot cropped to its upper part, with rounded corners and a shadow.
+- New, not part of Tiny4Linux: the drawing of the camera and its cable, the words "Tiny 4K",
+  the check mark and the background.
 - The picture comes without any warranty, see articles 7 and 8 of the licence.
 
 ---

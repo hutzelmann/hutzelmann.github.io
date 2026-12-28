@@ -31,25 +31,29 @@ LINE = {
     "exam-countdown": "A full-screen exam timer, readable from the back row",
     "BeamerThemeEsplanade": "A LaTeX Beamer theme that follows the design manual of Technische Hochschule Ingolstadt",
     "thi-linux-macos-setup": "Unofficial community notes for Linux and macOS at THI",
-    "Tiny4Linux": "OBSBot Tiny2 controller for Linux, made by OpenFoxes, patched by me",
+    "Tiny4Linux": "OBSBOT camera controller by OpenFoxes, with my patch for the Tiny 4K",
     "macke": "Compositional analysis with KLEE, from my master’s thesis (2016)",
+}
+# Where a banner leads, if not to the live page or the repository.
+LINK = {
+    "Tiny4Linux": "https://github.com/OpenFoxes/Tiny4Linux/pull/169",
 }
 ALT = {
     "glassbox-ctf": "A challenge showing the database error and the SQL query an attack produced",
     "thesis-proposal-skills": "First page of a finished thesis proposal",
     "compact-latex-article": "Top of an article typeset with the document class",
     "exam-countdown": "The timer in large white digits on black, with a bar for the remaining time",
-    "BeamerThemeEsplanade": "A title slide with a large blue shape",
+    "BeamerThemeEsplanade": "Several slides made with the theme: title, blocks, figure, table and code",
     "thi-linux-macos-setup": "Start page of the notes, with a choice of operating system",
-    "Tiny4Linux": "The dark control window with presets and tracking modes",
-    "macke": "Drawing of a chain of function calls, with an error traced from the last one back to main",
+    "Tiny4Linux": "A small camera labelled Tiny 4K, connected to the control window of the program",
+    "macke": "Chart from the thesis: MACKE covers far more code deep inside a program than KLEE",
 }
 
 
 def banner(repo):
     name, esc = repo["name"], html.escape
     live = repo.get("homepageUrl") or ""
-    url = live if live.startswith(f"https://{USER}.github.io/") else f"https://github.com/{USER}/{name}"
+    url = live if live.startswith(f"https://{USER}.github.io/") else LINK.get(name, f"https://github.com/{USER}/{name}")
     line = LINE.get(name) or repo.get("description") or ""
     image = next((f"img/{name}.{e}" for e in ("webp", "svg", "png") if (HERE / "img" / f"{name}.{e}").exists()), None)
     if image:
