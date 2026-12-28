@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thomas Hutzelmann</title>
 <meta name="description" content="I teach and research security, building the small tools I wish existed along the way.">
 <meta name="color-scheme" content="light dark">
@@ -11,22 +11,35 @@
 <style>
 :root { --page: #fff; --mat: #e9ecee; --ink: #1b1f22; --quiet: #596167; --line: #1b1f2218; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) { :root { --page: #15181a; --mat: #24292c; --ink: #eceff0; --quiet: #a3acb1; --line: #ffffff14; } }
+/* --n banners in a row, with the page as wide as the screen. */
+:root { --n: 1; --side: clamp(1rem, 3vw, 5rem); --gap: clamp(1.25rem, 2vw, 2.5rem); font-size: clamp(100%, 75% + .21vw, 137.5%); }
+@media (min-width: 600px) { :root { --n: 2; } }
+@media (min-width: 1300px) { :root { --n: 3; } }
+@media (min-width: 1700px) { :root { --n: 4; } }
+@media (min-width: 2400px) { :root { --n: 5; } }
+@media (min-width: 4800px) { :root { --n: 8; } }
 * { box-sizing: border-box; margin: 0; }
-body { background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; max-width: 80rem; margin: auto; padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem) 3rem; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  padding: calc(clamp(2.25rem, 8vmin, 5.5rem) + env(safe-area-inset-top)) max(var(--side), env(safe-area-inset-right)) calc(2rem + env(safe-area-inset-bottom)) max(var(--side), env(safe-area-inset-left)); }
 a { color: inherit; }
 h1 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
 header p { color: var(--quiet); font-size: 1.125rem; margin-top: .6rem; text-wrap: balance; }
-ul { list-style: none; padding: 0; margin: clamp(2.5rem, 6vw, 4.5rem) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(18rem, 40%)), 1fr)); gap: clamp(2.25rem, 4vw, 3.25rem) clamp(1.5rem, 3vw, 2.5rem); }
+ul { list-style: none; padding: 0; margin: clamp(2rem, 7vmin, 4.5rem) 0; container-type: inline-size; display: flex; flex-wrap: wrap; gap: clamp(2rem, 3vw, 3rem) var(--gap); }
+/* --w is the width of a banner in a full row. In a shorter last row the mats grow
+   to the edges, while the height and the pictures stay as they are everywhere else. */
+li { --w: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n)); flex: 1 1 calc(var(--w) - .5px); min-width: 0; }
 li a { display: block; text-decoration: none; border-radius: 4px; }
-.banner { aspect-ratio: 16 / 9; background: var(--mat); display: grid; place-items: center; border-radius: 4px; overflow: hidden; }
-.banner img { display: block; width: 82%; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px var(--line), 0 6px 20px #0000001f; transition: transform .25s ease-out; }
-.name { padding: 0 9%; font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-align: center; overflow-wrap: anywhere; }
+.banner { height: calc(var(--w) * 9 / 16); background: var(--mat); display: grid; place-items: center; border-radius: 4px; overflow: hidden; }
+.banner > * { width: calc(var(--w) * .82); }
+.banner img { display: block; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px var(--line), 0 6px 20px #0000001f; transition: transform .25s ease-out; }
+.name { font-size: clamp(1.25rem, var(--w) * .075, 2.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-align: center; overflow-wrap: anywhere; }
 h2 { font-size: 1.0625rem; font-weight: 600; margin-top: .9rem; overflow-wrap: anywhere; }
 li p { color: var(--quiet); text-wrap: pretty; }
 li a:hover h2 { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 li a:hover img { transform: scale(1.02); }
 :focus-visible { outline: 3px solid #2f7fd0; outline-offset: 6px; }
-footer { color: var(--quiet); display: flex; gap: 1.5rem; } footer a { text-underline-offset: .2em; padding: .25rem 0; } footer a:hover { color: var(--ink); }
+footer { color: var(--quiet); display: flex; gap: 1.5rem; } footer a { text-underline-offset: .2em; padding: .75rem 0; } footer a:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .banner img { transition: none; } li a:hover img { transform: none; } }
 </style>
 </head>
