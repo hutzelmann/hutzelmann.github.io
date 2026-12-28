@@ -21,6 +21,6 @@ python3 build.py repos.json
 python3 -m http.server -d _site
 ```
 
-## Credit
+## Licence
 
-`img/Tiny4Linux.webp` is a cropped screenshot from [Tiny4Linux](https://github.com/OpenFoxes/Tiny4Linux) by OpenFoxes, under the EUPL 1.2. Details and licence: [`img/Tiny4Linux.LICENSE.md`](img/Tiny4Linux.LICENSE.md). The other pictures come from my own projects.
+MIT, see [`LICENSE`](LICENSE), except `img/Tiny4Linux.webp`: this screenshot of [Tiny4Linux](https://github.com/OpenFoxes/Tiny4Linux) by OpenFoxes is under the EUPL 1.2, see [`img/Tiny4Linux.LICENSE.md`](img/Tiny4Linux.LICENSE.md).
