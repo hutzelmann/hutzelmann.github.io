@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <!-- The call chain of examples/chain.c in macke: the failing assert in c4, chained up to main. -->
+  <rect width="960" height="540" fill="#fff"/>
+  <g fill="none" stroke="#1d2021" stroke-width="3">
+    <path d="M220 130h60v35M380 200h60v35M540 270h60v35M700 340h60v35"/>
+    <rect x="80" y="95" width="140" height="70" rx="6"/><rect x="240" y="165" width="140" height="70" rx="6"/><rect x="400" y="235" width="140" height="70" rx="6"/><rect x="560" y="305" width="140" height="70" rx="6"/>
+  </g>
+  <rect x="720" y="375" width="140" height="70" rx="6" fill="#c0392b"/>
+  <path d="M720 410H630v-35M560 340H470v-35M400 270H310v-35M240 200H150v-35" fill="none" stroke="#c0392b" stroke-width="5"/>
+  <g fill="#1d2021" font-family="ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="30" text-anchor="middle"><text x="150" y="140">main</text><text x="310" y="210">c1</text><text x="470" y="280">c2</text><text x="630" y="350">c3</text><text x="790" y="420" fill="#fff">c4</text></g>
+</svg>

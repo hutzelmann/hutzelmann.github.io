@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Build the page into _site/ from the list of public repositories.
+
+    gh repo list hutzelmann --visibility public --limit 200 \
+      --json name,description,homepageUrl > repos.json
+    python3 build.py repos.json
+
+Every repository gets a banner unless it is listed in LEFT_OUT. One without a
+picture in img/ gets a placeholder made from its name, so none can go missing.
+"""
+import html
+import json
+import pathlib
+import shutil
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+SITE = HERE / "_site"
+USER = "hutzelmann"
+LEFT_OUT = {USER, f"{USER}.github.io", "klee", "TargetedSearchStandalone", "opt-delete",
+            "bitcode-kaleidoscope"}
+FIRST = ["glassbox-ctf", "thesis-proposal-skills", "compact-latex-article", "exam-countdown",
+         "BeamerThemeEsplanade", "thi-linux-macos-setup", "Tiny4Linux"]
+LAST = ["macke"]  # new repositories go between FIRST and LAST
+AT_LEAST = 10  # a shorter list from GitHub is a mistake
+
+# Short lines, taken from the repository descriptions and the profile README.
+LINE = {
+    "thesis-proposal-skills": "Write a convincing thesis proposal with support from AI",
+    "compact-latex-article": "Minimal LaTeX document class for clean, compact articles",
+    "exam-countdown": "A full-screen exam timer, readable from the back row",
+    "BeamerThemeEsplanade": "A LaTeX Beamer theme that follows the design manual of Technische Hochschule Ingolstadt",
+    "thi-linux-macos-setup": "Unofficial community notes for Linux and macOS at THI",
+    "Tiny4Linux": "OBSBot Tiny2 controller for Linux, made by OpenFoxes, patched by me",
+    "macke": "Compositional analysis with KLEE, from my master’s thesis (2016)",
+}
+ALT = {
+    "glassbox-ctf": "A challenge showing the database error and the SQL query an attack produced",
+    "thesis-proposal-skills": "First page of a finished thesis proposal",
+    "compact-latex-article": "Top of an article typeset with the document class",
+    "exam-countdown": "The timer in large white digits on black, with a bar for the remaining time",
+    "BeamerThemeEsplanade": "A title slide with a large blue shape",
+    "thi-linux-macos-setup": "Start page of the notes, with a choice of operating system",
+    "Tiny4Linux": "The dark control window with presets and tracking modes",
+    "macke": "Drawing of a chain of function calls, with an error traced from the last one back to main",
+}
+
+
+def banner(repo):
+    name, esc = repo["name"], html.escape
+    live = repo.get("homepageUrl") or ""
+    url = live if live.startswith(f"https://{USER}.github.io/") else f"https://github.com/{USER}/{name}"
+    line = LINE.get(name) or repo.get("description") or ""
+    image = next((f"img/{name}.{e}" for e in ("webp", "svg", "png") if (HERE / "img" / f"{name}.{e}").exists()), None)
+    if image:
+        picture = f'<img src="{esc(image)}" alt="{esc(ALT.get(name, ""))}" width="960" height="540">'
+    else:
+        soft = esc(name).replace("-", "-<wbr>")
+        picture = f'<span class="name" aria-hidden="true">{soft}</span>'
+    text = f"\n      <p>{esc(line)}</p>" if line else ""
+    return f"""    <li><a href="{esc(url)}">
+      <div class="banner">{picture}</div>
+      <h2>{esc(name)}</h2>{text}
+    </a></li>"""
+
+
+def main():
+    listed = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+    repos = {r["name"]: r for r in listed if r["name"] not in LEFT_OUT}
+    missing = [n for n in FIRST + LAST if n not in repos]
+    if len(listed) < AT_LEAST or missing:
+        sys.exit(f"refusing to build from {len(listed)} repositories, missing: {', '.join(missing) or 'none'}")
+    new = sorted(set(repos) - set(FIRST) - set(LAST), key=str.lower)
+    page = (HERE / "template.html").read_text(encoding="utf-8")
+    page = page.replace("<!--banners-->", "\n".join(banner(repos[n]) for n in FIRST + new + LAST))
+    shutil.rmtree(SITE, ignore_errors=True)
+    shutil.copytree(HERE / "img", SITE / "img")
+    (SITE / "index.html").write_text(page, encoding="utf-8")
+    print(f"{len(repos)} banners, new: {', '.join(new) or 'none'}")
+
+
+if __name__ == "__main__":
+    main()

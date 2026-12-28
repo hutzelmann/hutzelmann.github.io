@@ -1,0 +1,50 @@
+# Build the page from the list of public repositories and publish it.
+name: Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Daily, off the hour, so that a new repository shows up by itself.
+    #
+    # GitHub disables scheduled workflows after 60 days without repository
+    # activity, and this one never commits. The published page stays online then,
+    # it only stops picking up new repositories. To revive the schedule:
+    # `gh workflow enable pages.yml && gh workflow run pages.yml`
+    - cron: "47 4 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  # A failed or too short list stops here, and the published page stays as it is.
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Fetch the repository list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh repo list hutzelmann --visibility public --limit 200 \
+            --json name,description,homepageUrl > repos.json
+      - run: python3 build.py repos.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
