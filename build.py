@@ -40,7 +40,7 @@ LINK = {
 }
 ALT = {
     "glassbox-ctf": "A challenge showing the database error and the SQL query an attack produced",
-    "thesis-proposal-skills": "First page of a finished thesis proposal",
+    "thesis-proposal-skills": "Seven of the skills as merit badges: ideate, lit-search, write, check, review, publish and supervise",
     "compact-latex-article": "Top of an article typeset with the document class",
     "exam-countdown": "The timer in large white digits on black, with a bar for the remaining time",
     "BeamerThemeEsplanade": "Several slides made with the theme: title, blocks, figure, table and code",
