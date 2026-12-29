@@ -3,7 +3,11 @@
 
     gh repo list hutzelmann --visibility public --limit 200 \
       --json name,description,homepageUrl > repos.json
-    python3 build.py repos.json
+    curl -fsS https://raw.githubusercontent.com/hutzelmann/hutzelmann/main/README.md > profile.md
+    python3 build.py repos.json profile.md
+
+The banners follow the order of the project links on the profile page; a
+repository not linked there comes at the end.
 
 Every repository gets a banner unless it is listed in LEFT_OUT. One without a
 picture in img/ gets a placeholder made from its name, so none can go missing.
@@ -11,6 +15,7 @@ picture in img/ gets a placeholder made from its name, so none can go missing.
 import html
 import json
 import pathlib
+import re
 import shutil
 import sys
 
@@ -19,10 +24,8 @@ SITE = HERE / "_site"
 USER = "hutzelmann"
 LEFT_OUT = {USER, f"{USER}.github.io", "klee", "TargetedSearchStandalone", "opt-delete",
             "bitcode-kaleidoscope"}
-FIRST = ["glassbox-ctf", "thesis-proposal-skills", "difftych", "sectile", "compact-latex-article",
-         "exam-countdown", "BeamerThemeEsplanade", "thi-linux-macos-setup", "Tiny4Linux"]
-LAST = ["macke"]  # new repositories go between FIRST and LAST
 AT_LEAST = 10  # a shorter list from GitHub is a mistake
+UNLINKED = 2  # more known projects than this missing on the profile is a mistake
 
 # Short lines, taken from the repository descriptions and the profile README.
 LINE = {
@@ -55,6 +58,16 @@ ALT = {
 }
 
 
+# A repository with its own text must be there, so that a short list is noticed.
+KNOWN = LINE.keys() | ALT.keys()
+
+
+def profile_order(text):
+    """The names of the links to GitHub, in order; a fork is labelled owner/name."""
+    labels = re.findall(r"\[([^\]]+)\]\(https://github\.com/", text)
+    return list(dict.fromkeys(label.split("/")[-1] for label in labels))
+
+
 def banner(repo):
     name, esc = repo["name"], html.escape
     live = repo.get("homepageUrl") or ""
@@ -78,16 +91,21 @@ def banner(repo):
 def main():
     listed = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
     repos = {r["name"]: r for r in listed if r["name"] not in LEFT_OUT}
-    missing = [n for n in FIRST + LAST if n not in repos]
+    missing = sorted(KNOWN - repos.keys(), key=str.lower)
     if len(listed) < AT_LEAST or missing:
         sys.exit(f"refusing to build from {len(listed)} repositories, missing: {', '.join(missing) or 'none'}")
-    new = sorted(set(repos) - set(FIRST) - set(LAST), key=str.lower)
+    profile = pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")
+    linked = [n for n in profile_order(profile) if n in repos]
+    unlinked = sorted(KNOWN - set(linked), key=str.lower)
+    if len(unlinked) > UNLINKED:
+        sys.exit(f"refusing to build, not linked on the profile: {', '.join(unlinked)}")
+    new = sorted(set(repos) - set(linked), key=str.lower)
     page = (HERE / "template.html").read_text(encoding="utf-8")
-    page = page.replace("<!--banners-->", "\n".join(banner(repos[n]) for n in FIRST + new + LAST))
+    page = page.replace("<!--banners-->", "\n".join(banner(repos[n]) for n in linked + new))
     shutil.rmtree(SITE, ignore_errors=True)
     shutil.copytree(HERE / "img", SITE / "img")
     (SITE / "index.html").write_text(page, encoding="utf-8")
-    print(f"{len(repos)} banners, new: {', '.join(new) or 'none'}")
+    print(f"{len(repos)} banners, not on the profile: {', '.join(new) or 'none'}")
 
 
 if __name__ == "__main__":

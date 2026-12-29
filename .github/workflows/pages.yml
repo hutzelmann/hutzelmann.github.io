@@ -17,7 +17,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  # A failed or too short list stops here, and the published page stays as it is.
+  # A failed or too short list or profile stops here, and the published page stays as it is.
   build:
     runs-on: ubuntu-latest
     permissions:
@@ -32,7 +32,11 @@ jobs:
         run: |
           gh repo list hutzelmann --visibility public --limit 200 \
             --json name,description,homepageUrl > repos.json
-      - run: python3 build.py repos.json
+      - name: Fetch the profile page, for the order
+        run: |
+          curl -fsS --retry 3 -o profile.md \
+            https://raw.githubusercontent.com/hutzelmann/hutzelmann/main/README.md
+      - run: python3 build.py repos.json profile.md
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

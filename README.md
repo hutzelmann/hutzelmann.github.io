@@ -9,16 +9,17 @@ One page with a banner for each of my projects: <https://hutzelmann.github.io/>
 - **Add a picture:** save it as `img/<repository>.webp`, `.svg` or `.png`, 960 x 540 pixels, and describe it under `ALT` in `build.py`.
 - **Change the line below a banner:** edit `LINE` in `build.py`. Without an entry it is the description on GitHub.
 - **Change where a banner leads:** edit `LINK` in `build.py`. Without an entry it is the live page or the repository.
-- **Change the order:** edit `FIRST` and `LAST` in `build.py`.
-- **Leave a project out:** add it to `LEFT_OUT` in `build.py`, and remove it from `FIRST` or `LAST`.
+- **Change the order:** the banners follow the project links on [my profile page](https://github.com/hutzelmann), so change it there, in the profile repository's [`config.json`](https://github.com/hutzelmann/hutzelmann/blob/main/config.json). A repository not linked there comes at the end.
+- **Leave a project out:** add it to `LEFT_OUT` in `build.py`, and remove its entries under `ALT`, `LINE` and `LINK`.
 
-A repository in `FIRST` or `LAST` that is renamed or deleted stops the build until the list is corrected.
+A repository with an entry under `ALT` or `LINE` that is renamed or deleted stops the build until the entry is corrected. So does a profile page that links to too few of them.
 
 ## Try it locally
 
 ```sh
 gh repo list hutzelmann --visibility public --limit 200 --json name,description,homepageUrl > repos.json
-python3 build.py repos.json
+curl -fsS https://raw.githubusercontent.com/hutzelmann/hutzelmann/main/README.md > profile.md
+python3 build.py repos.json profile.md
 python3 -m http.server -d _site
 ```
 
