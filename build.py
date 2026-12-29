@@ -41,7 +41,6 @@ LINE = {
 }
 # Where a banner leads, if not to the live page or the repository.
 LINK = {
-    "sectile": "https://github.com/hutzelmann/sectile",  # until its page is up
     "Tiny4Linux": "https://github.com/OpenFoxes/Tiny4Linux/pull/169",
 }
 ALT = {
