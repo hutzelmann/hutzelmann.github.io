@@ -1,7 +1,8 @@
-# Tiny4Linux.webp
+# Tiny4Linux.webp and social-preview.png
 
 This picture shows Tiny4Linux by OpenFoxes, https://github.com/OpenFoxes/Tiny4Linux,
-and is licensed under the EUPL, version 1.2 (full text below).
+and is licensed under the EUPL, version 1.2 (full text below). The same holds for the small copy
+of it in `social-preview.png`, the link preview of the page.
 
 - Contains a screenshot of the program with a Tiny 4K connected.
 - Source code: https://github.com/hutzelmann/Tiny4Linux, commit
@@ -12,6 +13,8 @@ and is licensed under the EUPL, version 1.2 (full text below).
 - Screenshot cropped to its upper part, with rounded corners and a shadow.
 - New, not part of Tiny4Linux: the drawing of the camera and its cable, the words "Tiny 4K",
   the check mark and the background.
+- In `social-preview.png` (made on 2026-12-29): reduced to a small copy, among the pictures of the
+  other projects, under the title of the page.
 - The picture comes without any warranty, see articles 7 and 8 of the licence.
 
 ---
