@@ -25,10 +25,9 @@ body { background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, -ap
 a { color: inherit; }
 h1 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 header p { color: var(--quiet); font-size: 1.125rem; margin-top: .6rem; text-wrap: balance; }
-ul { list-style: none; padding: 0; margin: clamp(2rem, 7vmin, 4.5rem) 0; container-type: inline-size; display: flex; flex-wrap: wrap; gap: clamp(2rem, 3vw, 3rem) var(--gap); }
-/* --w is the width of a banner in a full row. In a shorter last row the mats grow
-   to the edges, while the height and the pictures stay as they are everywhere else. */
-li { --w: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n)); flex: 1 1 calc(var(--w) - .5px); min-width: 0; }
+ul { list-style: none; padding: 0; margin: clamp(2rem, 7vmin, 4.5rem) 0; container-type: inline-size; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(2rem, 3vw, 3rem) var(--gap); }
+/* --w is the width of every banner. A shorter last row is centered. */
+li { --w: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--n)); flex: 0 0 calc(var(--w) - .5px); min-width: 0; }
 li a { display: block; text-decoration: none; border-radius: 4px; }
 .banner { height: calc(var(--w) * 9 / 16); background: var(--mat); display: grid; place-items: center; border-radius: 4px; overflow: hidden; }
 .banner > * { width: calc(var(--w) * .82); }
