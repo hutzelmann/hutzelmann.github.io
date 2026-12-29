@@ -1,0 +1,31 @@
+name: Check
+on: [pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Overview page builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Fetch the repository list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh repo list hutzelmann --visibility public --limit 200 \
+            --json name,description,homepageUrl > repos.json
+      - name: Fetch the profile page, for the order
+        run: |
+          curl -fsS --retry 3 -o profile.md \
+            https://raw.githubusercontent.com/hutzelmann/hutzelmann/main/README.md
+      - run: python3 build.py repos.json profile.md
+      # exercises the action the publishing workflow uses; nothing is deployed
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
