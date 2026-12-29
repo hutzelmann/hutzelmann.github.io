@@ -19,14 +19,16 @@ SITE = HERE / "_site"
 USER = "hutzelmann"
 LEFT_OUT = {USER, f"{USER}.github.io", "klee", "TargetedSearchStandalone", "opt-delete",
             "bitcode-kaleidoscope"}
-FIRST = ["glassbox-ctf", "thesis-proposal-skills", "compact-latex-article", "exam-countdown",
-         "BeamerThemeEsplanade", "thi-linux-macos-setup", "Tiny4Linux"]
+FIRST = ["glassbox-ctf", "thesis-proposal-skills", "difftych", "sectile", "compact-latex-article",
+         "exam-countdown", "BeamerThemeEsplanade", "thi-linux-macos-setup", "Tiny4Linux"]
 LAST = ["macke"]  # new repositories go between FIRST and LAST
 AT_LEAST = 10  # a shorter list from GitHub is a mistake
 
 # Short lines, taken from the repository descriptions and the profile README.
 LINE = {
     "thesis-proposal-skills": "Write a convincing thesis proposal with support from AI",
+    "difftych": "See what changed between two PDFs, and what only moved",
+    "sectile": "See every page of a PDF at once, under its chapter headings",
     "compact-latex-article": "Minimal LaTeX document class for clean, compact articles",
     "exam-countdown": "A full-screen exam timer, readable from the back row",
     "BeamerThemeEsplanade": "A LaTeX Beamer theme that follows the design manual of Technische Hochschule Ingolstadt",
@@ -36,11 +38,14 @@ LINE = {
 }
 # Where a banner leads, if not to the live page or the repository.
 LINK = {
+    "sectile": "https://github.com/hutzelmann/sectile",  # until its page is up
     "Tiny4Linux": "https://github.com/OpenFoxes/Tiny4Linux/pull/169",
 }
 ALT = {
     "glassbox-ctf": "A challenge showing the database error and the SQL query an attack produced",
     "thesis-proposal-skills": "Eight of the skills as merit badges: ideate, lit-search, write, check, review, publish, supervise and import",
+    "difftych": "Two versions of a page: a new and an old line shine, a line that only moved is half lit, the rest is dim",
+    "sectile": "Small previews of all pages in rows under three chapter headings, with one page enlarged",
     "compact-latex-article": "Top of an article typeset with the document class",
     "exam-countdown": "The timer in large white digits on black, with a bar for the remaining time",
     "BeamerThemeEsplanade": "Several slides made with the theme: title, blocks, figure, table and code",
@@ -53,7 +58,9 @@ ALT = {
 def banner(repo):
     name, esc = repo["name"], html.escape
     live = repo.get("homepageUrl") or ""
-    url = live if live.startswith(f"https://{USER}.github.io/") else LINK.get(name, f"https://github.com/{USER}/{name}")
+    if not live.startswith(f"https://{USER}.github.io/"):
+        live = f"https://github.com/{USER}/{name}"
+    url = LINK.get(name, live)
     line = LINE.get(name) or repo.get("description") or ""
     image = next((f"img/{name}.{e}" for e in ("webp", "svg", "png") if (HERE / "img" / f"{name}.{e}").exists()), None)
     if image:
