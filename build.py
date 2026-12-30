@@ -22,7 +22,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE / "_site"
 USER = "hutzelmann"
-LEFT_OUT = {USER, f"{USER}.github.io", "klee", "TargetedSearchStandalone", "opt-delete",
+LEFT_OUT = {USER, f"{USER}.github.io", ".github", "klee", "TargetedSearchStandalone", "opt-delete",
             "bitcode-kaleidoscope"}
 AT_LEAST = 10  # a shorter list from GitHub is a mistake
 UNLINKED = 2  # more known projects than this missing on the profile is a mistake
